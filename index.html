@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Chat</title>
+    <meta name="description"
+        content="Antigravity AI Chatbot - A premium, intelligent chat experience built with Flask and OpenAI.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M16 12L12 8l-4 4M12 8v8"></path>
+                    </svg>
+                    <span>Quick Chat</span>
+                </div>
+                <button class="new-chat-btn" id="new-chat-btn" title="Start a New Chat">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Chat</span>
+                </button>
+            </div>
+
+            <div class="history-section">
+                <h3>Chat History</h3>
+                <div class="history-list" id="history-list">
+                    <!-- History items will be inserted dynamically here -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot" id="status-dot"></span>
+                    <span id="api-status">Server Connected</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle Sidebar">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="header-info">
+                    <h1 class="header-title">Quick Chat AI</h1>
+                    <p class="header-subtitle">Intelligent Chat Companion</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="clear-session-btn" title="Delete current conversation session">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <section class="messages-area" id="messages-area">
+                <!-- Welcome greeting -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-avatar">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h2>Welcome to Quick Chat AI</h2>
+                    <p>I am your smart assistant. Ask me anything, solve code issues, or brainstorm ideas.</p>
+                    <div class="welcome-suggestions">
+                        <div class="suggestion-card" data-prompt="Explain quantum computing in simple terms">
+                            <span>Quantum Physics</span>
+                            <p>"Explain quantum computing in simple terms"</p>
+                        </div>
+                        <div class="suggestion-card"
+                            data-prompt="Write a Python function to check if a number is prime">
+                            <span>Coding Help</span>
+                            <p>"Write a Python function to check if a number is prime"</p>
+                        </div>
+                        <div class="suggestion-card" data-prompt="Brainstorm 5 creative names for a coding AI startup">
+                            <span>Creative Ideas</span>
+                            <p>"Brainstorm names for a coding AI startup"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active messages will appear here -->
+            </section>
+
+            <footer class="chat-input-area">
+                <form class="input-form" id="input-form">
+                    <textarea id="chat-input" placeholder="Type a message..." rows="1" required
+                        autocomplete="off"></textarea>
+                    <button type="submit" class="send-btn" id="send-btn" aria-label="Send message">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+                <div class="footer-note">
+                    Antigravity AI can make mistakes. Please verify important information.
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "57ecad70-7e35-4e25-b9e0-e97febe2184c",
+    "timestamp": "2026-07-11T17:06:20.059193Z",
+    "session_id": "gemini-test-session-99",
+    "user_message": "Write a short 1-sentence welcome greeting for Antigravity coding chatbot.",
+    "bot_response": "Welcome to Antigravity, your AI coding companion here to lift the weight of debugging and elevate your development journey to new heights!",
+    "metadata": {
+      "source": "integration_test"
+    }
+  },
+  {
+    "id": "27ddde31-a09b-4010-b3eb-2bea671c8414",
+    "timestamp": "2026-07-12T05:55:01.391359Z",
+    "session_id": "cc23b6ff-c11a-4b29-8294-8c30d5b366f2",
+    "user_message": "hlo i am siri what about you",
+    "bot_response": "Hello Siri! That is a very famous and cool name in the tech world. 😊 It is wonderful to meet you!\n\nI am **Antigravity**, a friendly, intelligent AI assistant specializing in coding and technology. \n\nThink of me as your co-pilot for anything related to software development. I can help you:\n* 💻 Write clean, modern code in almost any programming language.\n* 🔍 Debug tricky errors and explain what went wrong.\n* 💡 Design software architectures or brainstorm project ideas.\n* 📚 Learn new programming concepts, frameworks, or algorithms.\n\nHow can I help you today? Are you working on a coding project, or is there something else you'd like to explore?",
+    "metadata": {
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+    }
+  },
+  {
+    "id": "a0463996-9a46-4af8-9d6f-dc417a3a942e",
+    "timestamp": "2026-07-12T05:56:36.277338Z",
+    "session_id": "cc23b6ff-c11a-4b29-8294-8c30d5b366f2",
+    "user_message": "about harshitha",
+    "bot_response": "**Harshitha** (also spelled Harshitah or Harshita) is a beautiful and very popular Indian female name. \n\nHere is a bit of background about the name:\n\n### 1. Meaning and Origin\n* **Origin:** Sanskrit.\n* **Meaning:** It translates to **\"joyful,\" \"happy,\" \"cheerful,\"** or **\"one who brings happiness.\"** It comes from the root word *Harsha*, which means joy or delight.\n\n### 2. Notable People Named Harshitha\nIf you are referring to a well-known public figure, here are a few notable people with this name:\n* **Harshitha Samarawickrama:** A well-known Sri Lankan cricketer who plays as a batsman for the national team.\n* **Harshitha Poonacha:** An Indian actress who predominantly works in Kannada and Malayalam cinema.\n\n---\n\nAre you asking about a specific person, a friend, or perhaps a character? Let me know if you'd like me to help you find more specific information, or even write a program, poem, or greeting for a Harshitha you know! 😊",
+    "metadata": {
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+    }
+  }
+]
